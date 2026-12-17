@@ -28,7 +28,7 @@ export const PUBLIC_PLANS: PublicPlan[] = [
   {
     key: 'PRO',
     label: 'Pro',
-    price: 35_000,
+    price: 50_000,
     desc: 'Pour les établissements en croissance',
     features: [
       'Élèves illimités',
