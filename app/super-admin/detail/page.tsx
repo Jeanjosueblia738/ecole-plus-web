@@ -4,7 +4,7 @@ import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft, Building2, Users, CheckCircle, XCircle,
-  RefreshCw, ShieldOff, Shield, DollarSign, Clock,
+  RefreshCw, ShieldOff, Shield, Banknote, Clock,
   GraduationCap, LogOut, Mail, Phone, MapPin
 } from 'lucide-react';
 import api from '@/lib/api';
@@ -256,7 +256,7 @@ function TenantDetailContent() {
             {tenant.subscription && (
               <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                 <h2 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                  <DollarSign className="w-4 h-4 text-brand" /> Abonnement
+                  <Banknote className="w-4 h-4 text-brand" /> Abonnement (FCFA)
                 </h2>
                 <div className="grid grid-cols-3 gap-4">
                   <div>

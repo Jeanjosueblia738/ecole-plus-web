@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import {
   Building2, Users, CheckCircle, XCircle, RefreshCw,
   Search, Eye, ShieldOff, Shield, BarChart2,
-  DollarSign, Clock, LogOut, GraduationCap, Activity, UserCog,
+  Banknote, Clock, LogOut, GraduationCap, Activity, UserCog,
   MessageSquare,
 } from 'lucide-react';
 import api from '@/lib/api';
@@ -136,7 +136,7 @@ export default function SuperAdminPage() {
             { title: 'Établissements', value: stats?.totalEtablissements ?? '—', icon: Building2, color: 'text-blue-600', bg: 'bg-blue-50' },
             { title: 'Actifs',         value: stats?.etablissementsActifs ?? '—', icon: CheckCircle, color: 'text-green-600', bg: 'bg-green-50' },
             { title: 'Suspendus',      value: stats?.etablissementsSuspendus ?? '—', icon: XCircle, color: 'text-red-500', bg: 'bg-red-50' },
-            { title: 'MRR',            value: fmt(stats?.revenusRecurrentsXof ?? 0), icon: DollarSign, color: 'text-purple-600', bg: 'bg-purple-50' },
+            { title: 'Revenu mensuel', value: fmt(stats?.revenusRecurrentsXof ?? 0), icon: Banknote, color: 'text-purple-600', bg: 'bg-purple-50' },
           ].map((k) => (
             <div key={k.title} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-3">
