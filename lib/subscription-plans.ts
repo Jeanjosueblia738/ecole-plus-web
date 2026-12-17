@@ -44,7 +44,7 @@ export const PUBLIC_PLANS: PublicPlan[] = [
   {
     key: 'GROUP',
     label: 'Groupe',
-    price: 75_000,
+    price: 125_000,
     desc: 'Pour fondateurs multi-écoles (jusqu’à 5)',
     features: [
       'Jusqu’à 5 établissements',
