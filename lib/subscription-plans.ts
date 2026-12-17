@@ -35,6 +35,7 @@ export const PUBLIC_PLANS: PublicPlan[] = [
       'Toutes fonctions avancées',
       'Web + Mobile',
       'Bulletins PDF',
+      'Logistique : achats, stocks, patrimoine',
       'Support prioritaire',
     ],
     popular: true,

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import {
   GraduationCap, Users, BookOpen, DollarSign, Bell, Shield,
   CheckCircle, ArrowRight, Star, Phone, Mail, MapPin,
-  BarChart2, Clock, Smartphone, Globe
+  BarChart2, Smartphone, Globe, Warehouse, Package,
+  Wrench, Truck, ClipboardList, Bus, Calculator
 } from 'lucide-react';
 import PricingPlans from '@/components/PricingPlans';
 
@@ -23,6 +24,7 @@ export default function LandingPage() {
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm text-gray-600">
             <a href="#fonctionnalites" className="hover:text-brand transition-colors">Fonctionnalités</a>
+            <a href="#logistique" className="hover:text-brand transition-colors">Logistique</a>
             <a href="#roles" className="hover:text-brand transition-colors">Profils</a>
             <a href="#tarifs" className="hover:text-brand transition-colors">Tarifs</a>
             <a href="#contact" className="hover:text-brand transition-colors">Contact</a>
@@ -72,7 +74,7 @@ export default function LandingPage() {
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { value: '100%', label: 'Cloud & Mobile' },
-              { value: '12', label: 'Profils utilisateurs' },
+              { value: '13', label: 'Profils utilisateurs' },
               { value: '24/7', label: 'Accès permanent' },
               { value: '🇨🇮', label: 'Pensé pour l\'Afrique' },
             ].map((s) => (
@@ -93,7 +95,7 @@ export default function LandingPage() {
               Tout ce dont votre école a besoin
             </h2>
             <p className="text-gray-500 text-lg max-w-xl mx-auto">
-              Une solution complète pour centraliser la vie scolaire et améliorer la communication école-famille.
+              Scolarité, finance, logistique et communication école-famille, dans le même outil.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -105,8 +107,12 @@ export default function LandingPage() {
               { icon: BookOpen, title: 'Cahier de texte', desc: 'Registre pédagogique officiel avec émargement numérique conforme aux normes CI.', color: 'bg-teal-50 text-teal-600' },
               { icon: Bell, title: 'Notifications', desc: 'Alertes push pour les parents, circulaires et messagerie interne instantanée.', color: 'bg-orange-50 text-orange-600' },
               { icon: BarChart2, title: 'Tableaux de bord', desc: 'KPIs adaptés à chaque rôle : direction, censeur, surveillance, finance.', color: 'bg-indigo-50 text-indigo-600' },
-              { icon: Shield, title: 'Sécurité & Rôles', desc: '12 profils utilisateurs avec contrôle d\'accès strict et données chiffrées.', color: 'bg-red-50 text-red-600' },
-              { icon: Smartphone, title: 'Application mobile', desc: 'App Android & iOS pour parents, élèves et enseignants — même hors connexion.', color: 'bg-pink-50 text-pink-600' },
+              { icon: Shield, title: 'Sécurité & Rôles', desc: '13 profils utilisateurs avec contrôle d\'accès strict et données chiffrées.', color: 'bg-red-50 text-red-600' },
+              { icon: Warehouse, title: 'Logistique', desc: 'Bons d’achat, stocks avec seuil d’alerte, patrimoine, maintenance, flotte et cantine.', color: 'bg-amber-50 text-amber-700' },
+              { icon: Shield, title: 'Discipline & conseil', desc: 'Sanctions, suivi comportemental et conseil de classe, avec l’éducateur et le surveillant.', color: 'bg-rose-50 text-rose-600' },
+              { icon: Bus, title: 'Campus', desc: 'Bibliothèque, transport scolaire et abonnements cantine des familles.', color: 'bg-cyan-50 text-cyan-700' },
+              { icon: Calculator, title: 'Comptabilité OHADA', desc: 'Écritures, balance et pilotage financier adaptés aux écoles de la sous-région.', color: 'bg-slate-50 text-slate-700' },
+              { icon: Smartphone, title: 'Application mobile', desc: 'App Android & iOS pour parents, élèves, enseignants et éducateurs — même hors connexion.', color: 'bg-pink-50 text-pink-600' },
             ].map((f) => (
               <div key={f.title} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                 <div className={`w-12 h-12 ${f.color} rounded-xl flex items-center justify-center mb-4`}>
@@ -114,6 +120,36 @@ export default function LandingPage() {
                 </div>
                 <h3 className="font-bold text-gray-800 text-lg mb-2">{f.title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Logistique ────────────────────────────────────────────── */}
+      <section id="logistique" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              La logistique de l’établissement
+            </h2>
+            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+              Achats, stocks et matériel du quotidien, avec les droits de chaque rôle : le comptable prépare, la direction valide, le secrétariat suit le stock.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { icon: ClipboardList, title: 'Bons d’achat', desc: 'Plusieurs lignes, quantités et prix. Choix du fournisseur, validation ou rejet, puis réception.' },
+              { icon: Package, title: 'Stocks & seuils', desc: 'Entrées et sorties à la quantité voulue. Une alerte s’affiche dès que le stock passe sous le seuil.' },
+              { icon: CheckCircle, title: 'Bon imprimable', desc: 'Chaque commande s’imprime avec le fournisseur, le détail des lignes, le total et les signatures.' },
+              { icon: Warehouse, title: 'Demandes de matériel', desc: 'Enseignants, surveillants et éducateurs demandent. Le comptable et la direction acceptent ou servent.' },
+              { icon: Wrench, title: 'Patrimoine & maintenance', desc: 'Biens de l’école, lieu et détenteur. Tickets de panne ouverts par la vie scolaire, clôturés par l’administration.' },
+              { icon: Truck, title: 'Flotte & cantine', desc: 'Carburant et frais de véhicules. Ingrédients de cantine avec seuil et sorties. Les familles gardent leur abonnement à part.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-xl p-6 border border-amber-100 bg-amber-50/40">
+                <item.icon className="w-6 h-6 text-amber-800 mb-3" />
+                <h3 className="font-bold text-gray-800 text-lg mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -129,10 +165,12 @@ export default function LandingPage() {
             </h2>
             <p className="text-gray-500 text-lg">Chaque acteur de l'école dispose de son espace dédié.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { emoji: '🏫', role: 'Direction', desc: 'KPIs globaux, gestion du personnel, supervision générale de l\'établissement.', color: 'border-blue-200 bg-blue-50' },
-              { emoji: '📚', role: 'Enseignants', desc: 'Saisie des notes, appel numérique, cahier de texte et emploi du temps.', color: 'border-purple-200 bg-purple-50' },
+              { emoji: '🏫', role: 'Direction', desc: 'KPIs, personnel, validation des achats et supervision de l’établissement.', color: 'border-blue-200 bg-blue-50' },
+              { emoji: '📚', role: 'Enseignants', desc: 'Notes, appel, cahier de texte, emploi du temps et demandes de matériel.', color: 'border-purple-200 bg-purple-50' },
+              { emoji: '🤝', role: 'Éducateurs', desc: 'Appel, discipline, absences des élèves et tickets de maintenance. Un espace distinct du surveillant.', color: 'border-pink-200 bg-pink-50' },
+              { emoji: '📒', role: 'Comptabilité', desc: 'Caisse, frais, fournisseurs, bons d’achat et réception des commandes.', color: 'border-emerald-200 bg-emerald-50' },
               { emoji: '👨‍👩‍👧', role: 'Parents', desc: 'Suivi en temps réel des notes, absences et paiements de leur enfant.', color: 'border-green-200 bg-green-50' },
               { emoji: '🎓', role: 'Élèves', desc: 'Consultation des notes, emploi du temps et travaux à rendre depuis l\'application.', color: 'border-orange-200 bg-orange-50' },
             ].map((r) => (
@@ -277,6 +315,7 @@ export default function LandingPage() {
               <h4 className="font-semibold mb-4 text-gray-300">Produit</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><a href="#fonctionnalites" className="hover:text-white transition-colors">Fonctionnalités</a></li>
+                <li><a href="#logistique" className="hover:text-white transition-colors">Logistique</a></li>
                 <li><a href="#tarifs" className="hover:text-white transition-colors">Tarifs</a></li>
                 <li><Link href="/login" className="hover:text-white transition-colors">Se connecter</Link></li>
               </ul>
