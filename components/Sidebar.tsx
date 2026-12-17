@@ -10,7 +10,7 @@ import {
   CreditCard, FileSpreadsheet, AlertTriangle, Menu, X, NotebookPen,
   Gavel, ClipboardCheck, UserPlus, Wallet, Landmark, Receipt,
   Building2, PiggyBank, Banknote, Smartphone, Bus, Calculator, Clock, QrCode,
-  CalendarRange,
+  CalendarRange, Warehouse,
 } from 'lucide-react';
 import { authStorage } from '@/lib/auth';
 import { canAccessPath } from '@/lib/rbac';
@@ -74,6 +74,7 @@ const navSections: NavSection[] = [
       { href: '/discipline', icon: ShieldCheck, label: 'Discipline' },
       { href: '/autorisations-absence', icon: FileText, label: 'Autorisations absence' },
       { href: '/campus', icon: Bus, label: 'Campus' },
+      { href: '/logistique', icon: Warehouse, label: 'Logistique' },
       { href: '/bulletins', icon: FileText, label: 'Bulletins' },
       { href: '/devoirs', icon: NotebookPen, label: 'Travail à rendre' },
       { href: '/conseil', icon: Gavel, label: 'Conseil de classe' },

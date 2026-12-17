@@ -450,6 +450,34 @@ export const syncApi = {
 };
 
 // ── Campus ─────────────────────────────────────────────────────────────────
+export const logisticsApi = {
+  overview: () => api.get('/logistics/overview'),
+  purchases: () => api.get('/logistics/purchases'),
+  createPurchase: (data: object) => api.post('/logistics/purchases', data),
+  setPurchase: (id: string, status: string) =>
+    api.patch(`/logistics/purchases/${id}`, { status }),
+  stock: () => api.get('/logistics/stock'),
+  createStock: (data: object) => api.post('/logistics/stock', data),
+  moveStock: (id: string, data: object) => api.post(`/logistics/stock/${id}/move`, data),
+  requests: () => api.get('/logistics/requests'),
+  createRequest: (data: object) => api.post('/logistics/requests', data),
+  setRequest: (id: string, status: string) =>
+    api.patch(`/logistics/requests/${id}`, { status }),
+  assets: () => api.get('/logistics/assets'),
+  createAsset: (data: object) => api.post('/logistics/assets', data),
+  updateAsset: (id: string, data: object) => api.patch(`/logistics/assets/${id}`, data),
+  maintenance: () => api.get('/logistics/maintenance'),
+  createTicket: (data: object) => api.post('/logistics/maintenance', data),
+  closeTicket: (id: string, data?: object) =>
+    api.patch(`/logistics/maintenance/${id}/close`, data || {}),
+  fleet: () => api.get('/logistics/fleet'),
+  createFleet: (data: object) => api.post('/logistics/fleet', data),
+  canteen: () => api.get('/logistics/canteen'),
+  createIngredient: (data: object) => api.post('/logistics/canteen', data),
+  useIngredient: (id: string, data: object) =>
+    api.post(`/logistics/canteen/${id}/use`, data),
+};
+
 export const campusApi = {
   overview: () => api.get('/campus/overview'),
   listBooks: () => api.get('/campus/library'),
