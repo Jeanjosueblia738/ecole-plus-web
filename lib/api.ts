@@ -452,6 +452,7 @@ export const syncApi = {
 // ── Campus ─────────────────────────────────────────────────────────────────
 export const logisticsApi = {
   overview: () => api.get('/logistics/overview'),
+  suppliers: () => api.get('/logistics/suppliers'),
   purchases: () => api.get('/logistics/purchases'),
   createPurchase: (data: object) => api.post('/logistics/purchases', data),
   setPurchase: (id: string, status: string) =>
