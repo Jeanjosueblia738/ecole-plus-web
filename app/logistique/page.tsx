@@ -326,6 +326,12 @@ export default function LogistiquePage() {
                         <span className="text-xs font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">Sous le seuil</span>
                       )}
                     </p>
+                    {lowStock(row) && row.suggestion && (
+                      <p className="text-xs text-amber-800 mt-1">
+                        Bon proposé : {row.suggestion.recommendedQty} unité(s)
+                        {row.suggestion.supplierName ? ` chez ${row.suggestion.supplierName}` : ' (aucun fournisseur habituel)'}
+                      </p>
+                    )}
                     <p className="text-gray-500">
                       {row.status ? `${STATUS[row.status] || row.status} · ` : ''}
                       {row.supplier?.name ? `${row.supplier.name} · ` : ''}
@@ -348,6 +354,26 @@ export default function LogistiquePage() {
                     )}
                     {tab === 'achats' && row.status === 'APPROVED' && canReceive(role) && (
                       <button type="button" className="px-3 py-1 rounded-lg bg-brand text-white" onClick={() => act(() => logisticsApi.setPurchase(row.id, 'RECEIVED'))}>Réceptionner</button>
+                    )}
+                    {tab === 'stocks' && lowStock(row) && canCreatePurchase(role) && (
+                      <button
+                        type="button"
+                        className="px-3 py-1 rounded-lg bg-amber-600 text-white"
+                        onClick={() => act(async () => {
+                          await logisticsApi.createPurchase({
+                            supplierId: row.suggestion?.supplierId || undefined,
+                            note: 'Proposition automatique — stock sous le seuil',
+                            lines: [{
+                              label: row.name,
+                              qty: row.suggestion?.recommendedQty || Math.max(1, Number(row.minQty) * 2 - Number(row.qty)),
+                              unitCostXof: Number(row.unitCostXof) || 0,
+                            }],
+                          });
+                          setTab('achats');
+                        })}
+                      >
+                        Créer le bon proposé
+                      </button>
                     )}
                     {tab === 'stocks' && canMoveStock(role) && (
                       <>

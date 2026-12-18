@@ -183,6 +183,12 @@ export const attendanceApi = {
   bulkCreate: (data: object) => api.post('/attendance/bulk', data),
   notifyAbsents: (data: object) => api.post('/attendance/notify-absents', data),
   getByStudent: (studentId: string) => api.get(`/attendance/student/${studentId}`),
+  requestJustification: (id: string, justification: string) =>
+    api.post(`/attendance/${id}/parent-justification`, { justification }),
+  pendingJustifications: () => api.get('/attendance/justifications/pending'),
+  rejectJustification: (id: string) => api.post(`/attendance/${id}/reject-justification`),
+  justify: (id: string, justification: string) =>
+    api.patch(`/attendance/${id}/justify`, { justification }),
   getByClass: (classId: string, date: string) =>
     api.get(`/attendance/class/${classId}`, { params: { date } }),
   getStats: () => api.get('/attendance/stats'),
@@ -292,6 +298,8 @@ export const financeApi = {
 export const analyticsApi = {
   dropoutRisk: (params?: { classId?: string; minLevel?: string }) =>
     api.get('/analytics/dropout-risk', { params }),
+  applyRiskAction: (studentId: string, action: string) =>
+    api.post(`/analytics/dropout-risk/${studentId}/action`, { action }),
   studentDropoutRisk: (studentId: string) =>
     api.get(`/analytics/dropout-risk/${studentId}`),
   studentProgress: (studentId: string) =>

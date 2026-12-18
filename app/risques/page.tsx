@@ -38,6 +38,8 @@ export default function RisquesPage() {
   const [data, setData] = useState<any>(null);
   const [selected, setSelected] = useState<any>(null);
   const [error, setError] = useState('');
+  const [actionMsg, setActionMsg] = useState('');
+  const [acting, setActing] = useState('');
 
   const load = async () => {
     setLoading(true);
@@ -81,13 +83,12 @@ export default function RisquesPage() {
       <div className="flex-1 flex flex-col">
         <Header
           title="Risque de décrochage"
-          subtitle="Score prédictif basé sur absences, notes, tendance et impayés (30 jours)"
+          subtitle="Pourquoi l’élève est signalé, et l’action proposée (30 jours)"
         />
         <main className="flex-1 p-6 space-y-6">
           <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-800">
-            <strong>MVP analytique</strong> — score pondéré interprétable (pas un réseau de neurones).
-            Les recommandations sont générées automatiquement selon les facteurs dominants. Un modèle ML
-            entraîné pourra remplacer le moteur plus tard sans changer l’écran.
+            Chaque élève signalé indique <strong>pourquoi</strong> (absences non justifiées, notes, impayés)
+            et propose une action : convoquer, appeler le parent, ou alerter l’éducateur.
           </div>
 
           {summary && (
@@ -162,7 +163,7 @@ export default function RisquesPage() {
                     <button
                       key={s.studentId}
                       type="button"
-                      onClick={() => setSelected(s)}
+                      onClick={() => { setSelected(s); setActionMsg(''); }}
                       className={`w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors ${
                         selected?.studentId === s.studentId ? 'bg-blue-50' : ''
                       }`}
@@ -175,6 +176,9 @@ export default function RisquesPage() {
                           <p className="text-xs text-gray-500">
                             {s.className ?? 'Sans classe'} · {s.registrationNo}
                           </p>
+                          {s.why && (
+                            <p className="text-xs text-gray-600 mt-1 line-clamp-2">{s.why}</p>
+                          )}
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-bold text-gray-700">{s.score}</span>
@@ -210,6 +214,48 @@ export default function RisquesPage() {
                       </span>
                     </div>
                   </div>
+
+                  {selected.why && (
+                    <p className="text-sm text-gray-800 bg-gray-50 border border-gray-100 rounded-xl px-3 py-2">
+                      {selected.why}
+                    </p>
+                  )}
+
+                  {!!selected.actions?.length && (
+                    <div className="space-y-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">Action proposée</h4>
+                      {selected.actions.map((action: any) => (
+                        <button
+                          key={action.code}
+                          type="button"
+                          disabled={acting === action.code}
+                          onClick={async () => {
+                            if (action.code === 'CALL_PARENT') {
+                              if (action.phone) window.location.href = `tel:${action.phone}`;
+                              else setActionMsg('Aucun téléphone parent enregistré');
+                              return;
+                            }
+                            setActing(action.code);
+                            setActionMsg('');
+                            try {
+                              const { data } = await analyticsApi.applyRiskAction(selected.studentId, action.code);
+                              const sim = data.sms?.simulated || data.simulated ? ' (SMS simulé)' : '';
+                              setActionMsg(`${data.message || 'Action enregistrée'}${sim}`);
+                            } catch (e: any) {
+                              setActionMsg(e?.response?.data?.message || 'Action impossible');
+                            } finally {
+                              setActing('');
+                            }
+                          }}
+                          className="w-full text-left text-sm px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-50 disabled:opacity-60"
+                        >
+                          <span className="font-medium text-gray-800">{action.label}</span>
+                          <span className="block text-xs text-gray-500">{action.reason}</span>
+                        </button>
+                      ))}
+                      {actionMsg && <p className="text-xs text-gray-600">{actionMsg}</p>}
+                    </div>
+                  )}
 
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2 flex items-center gap-1">

@@ -60,7 +60,7 @@ export const NAV_ACCESS: Record<string, Role[]> = {
   '/finance/merchants': ['ADMIN', 'FOUNDER'],
   '/bulletins': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR'],
   '/rapports': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SECRETARY', 'SURVEILLANT', 'TEACHER'],
-  '/risques': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SURVEILLANT'],
+  '/risques': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SURVEILLANT', 'EDUCATOR'],
   '/cahier': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER'],
   '/devoirs': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER', 'SECRETARY'],
   '/conseil': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR'],

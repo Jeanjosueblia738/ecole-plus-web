@@ -220,7 +220,7 @@ export default function DashboardPage() {
       }
       if (attRes?.status === 'fulfilled') {
         s.totalAbsences = attRes.value.data?.totalAbsences ?? s.totalAbsences ?? 0;
-        s.pendingJustifications = attRes.value.data?.unJustified ?? 0;
+        s.pendingJustifications = attRes.value.data?.pendingJustifications ?? 0;
       } else if (!isTeacher) {
         failed += 1;
       }

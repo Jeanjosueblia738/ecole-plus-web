@@ -25,6 +25,7 @@ export default function PresencesPage() {
   const [smsResult, setSmsResult] = useState<string | null>(null);
   const [banner, setBanner] = useState('');
   const [studentsError, setStudentsError] = useState('');
+  const [pending, setPending] = useState<any[]>([]);
 
   const user = authStorage.getUser();
   const canDoAppel = hasRole(user?.role, can.doAppel);
@@ -34,6 +35,12 @@ export default function PresencesPage() {
     .filter((s) => records[s.id] === 'ABSENT')
     .map((s) => s.id);
 
+  const loadPending = () => {
+    attendanceApi.pendingJustifications()
+      .then(({ data }) => setPending(Array.isArray(data) ? data : []))
+      .catch(() => setPending([]));
+  };
+
   useEffect(() => {
     if (!authStorage.isLoggedIn()) { router.push('/login'); return; }
     if (!canAccessPath(authStorage.getUser()?.role, '/presences')) {
@@ -42,6 +49,10 @@ export default function PresencesPage() {
     }
     if (!canDoAppel) {
       setBanner('Consultation seule : seuls les enseignants, surveillants et éducateurs peuvent faire l\'appel.');
+    }
+    const role = authStorage.getUser()?.role;
+    if (['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SURVEILLANT', 'EDUCATOR'].includes(role || '')) {
+      loadPending();
     }
     loadClassesForUser(authStorage.getUser()?.role)
       .then((data) => {
@@ -96,7 +107,7 @@ export default function PresencesPage() {
     setSaving(true);
     setSmsResult(null);
     try {
-      await attendanceApi.bulkCreate({
+      const { data } = await attendanceApi.bulkCreate({
         classId: selectedClass,
         subject: subject.trim(),
         date: today,
@@ -109,6 +120,12 @@ export default function PresencesPage() {
         })),
       });
       setSaved(true);
+      if (data?.parentAlerts) {
+        const sim = data.parentAlerts.simulated ? ' (mode simulation)' : '';
+        setSmsResult(`${data.parentAlerts.message}${sim}`);
+      } else if ((data?.absents ?? 0) === 0) {
+        setSmsResult('Aucun absent : aucun SMS parent.');
+      }
     } catch (e) {
       console.error(e);
       alert('Erreur lors de l\'enregistrement de l\'appel');
@@ -165,6 +182,39 @@ export default function PresencesPage() {
       <div className="flex-1 flex flex-col">
         <Header title="Présences" subtitle={`Appel du ${new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}`} />
         <main className="flex-1 p-6">
+          {pending.length > 0 && (
+            <div className="bg-white border border-amber-200 rounded-xl p-4 mb-4 space-y-3">
+              <p className="text-sm font-medium text-gray-800">Justifications parents à valider ({pending.length})</p>
+              {pending.map((row) => (
+                <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 text-sm border-t border-gray-50 pt-2">
+                  <div>
+                    <p className="font-medium">{row.student?.lastName} {row.student?.firstName} · {row.class?.name}</p>
+                    <p className="text-gray-500 text-xs">
+                      {row.date ? new Date(row.date).toLocaleDateString('fr-FR') : ''} · {row.subject} · {row.justification}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs"
+                      onClick={async () => {
+                        await attendanceApi.justify(row.id, row.justification || 'Justifié');
+                        loadPending();
+                      }}
+                    >Valider</button>
+                    <button
+                      type="button"
+                      className="px-3 py-1 rounded-lg border text-xs"
+                      onClick={async () => {
+                        await attendanceApi.rejectJustification(row.id);
+                        loadPending();
+                      }}
+                    >Refuser</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
           {banner && (
             <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-3 text-sm mb-4">
               {banner}
