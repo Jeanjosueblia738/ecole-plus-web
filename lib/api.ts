@@ -470,8 +470,9 @@ export const logisticsApi = {
   moveStock: (id: string, data: object) => api.post(`/logistics/stock/${id}/move`, data),
   requests: () => api.get('/logistics/requests'),
   createRequest: (data: object) => api.post('/logistics/requests', data),
-  setRequest: (id: string, status: string) =>
-    api.patch(`/logistics/requests/${id}`, { status }),
+  setRequest: (id: string, status: string, extra?: { stockItemId?: string; qty?: number }) =>
+    api.patch(`/logistics/requests/${id}`, { status, ...extra }),
+  updateStock: (id: string, data: object) => api.patch(`/logistics/stock/${id}`, data),
   assets: () => api.get('/logistics/assets'),
   createAsset: (data: object) => api.post('/logistics/assets', data),
   updateAsset: (id: string, data: object) => api.patch(`/logistics/assets/${id}`, data),
@@ -481,10 +482,14 @@ export const logisticsApi = {
     api.patch(`/logistics/maintenance/${id}/close`, data || {}),
   fleet: () => api.get('/logistics/fleet'),
   createFleet: (data: object) => api.post('/logistics/fleet', data),
+  updateFleet: (id: string, data: object) => api.patch(`/logistics/fleet/${id}`, data),
   canteen: () => api.get('/logistics/canteen'),
   createIngredient: (data: object) => api.post('/logistics/canteen', data),
+  updateIngredient: (id: string, data: object) => api.patch(`/logistics/canteen/${id}`, data),
   useIngredient: (id: string, data: object) =>
     api.post(`/logistics/canteen/${id}/use`, data),
+  restockIngredient: (id: string, data: object) =>
+    api.post(`/logistics/canteen/${id}/restock`, data),
 };
 
 export const campusApi = {
