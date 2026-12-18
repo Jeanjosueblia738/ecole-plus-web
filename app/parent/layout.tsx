@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Home, BookOpen, ClipboardList, Wallet, LogOut, School,
+  Home, BookOpen, ClipboardList, Wallet, LogOut, School, Bus,
 } from 'lucide-react';
 import { authStorage } from '@/lib/auth';
 
@@ -12,6 +12,7 @@ const NAV = [
   { href: '/parent', icon: Home, label: 'Accueil', exact: true },
   { href: '/parent/notes', icon: BookOpen, label: 'Notes' },
   { href: '/parent/presences', icon: ClipboardList, label: 'Présences' },
+  { href: '/parent/campus', icon: Bus, label: 'Campus' },
   { href: '/parent/finance', icon: Wallet, label: 'Paiements' },
 ];
 

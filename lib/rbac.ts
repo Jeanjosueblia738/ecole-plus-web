@@ -36,7 +36,7 @@ export const NAV_ACCESS: Record<string, Role[]> = {
   ],
   '/sms': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'ACCOUNTANT'],
   '/parent/autorisations-absence': ['PARENT'] as Role[],
-  '/campus': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SECRETARY', 'SURVEILLANT', 'EDUCATOR'],
+  '/campus': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SECRETARY', 'SURVEILLANT', 'EDUCATOR', 'ACCOUNTANT'],
   '/logistique': [
     'ADMIN', 'FOUNDER', 'DIRECTOR', 'SECRETARY', 'ACCOUNTANT',
     'TEACHER', 'SURVEILLANT', 'EDUCATOR', 'RH',

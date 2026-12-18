@@ -496,16 +496,26 @@ export const campusApi = {
   overview: () => api.get('/campus/overview'),
   listBooks: () => api.get('/campus/library'),
   createBook: (data: object) => api.post('/campus/library', data),
+  updateBook: (id: string, data: object) => api.patch(`/campus/library/${id}`, data),
   listLoans: (all?: boolean) =>
     api.get('/campus/library/loans', { params: all ? { all: true } : undefined }),
   loan: (data: object) => api.post('/campus/library/loans', data),
   returnLoan: (id: string) => api.patch(`/campus/library/loans/${id}/return`),
   listRoutes: () => api.get('/campus/transport'),
   createRoute: (data: object) => api.post('/campus/transport', data),
+  updateRoute: (id: string, data: object) => api.patch(`/campus/transport/${id}`, data),
+  assignments: (id: string, year?: string) =>
+    api.get(`/campus/transport/${id}/assignments`, { params: year ? { year } : undefined }),
   assignTransport: (data: object) => api.post('/campus/transport/assign', data),
+  unassignTransport: (id: string) => api.delete(`/campus/transport/assignments/${id}`),
   listPlans: () => api.get('/campus/canteen'),
   createPlan: (data: object) => api.post('/campus/canteen', data),
+  updatePlan: (id: string, data: object) => api.patch(`/campus/canteen/${id}`, data),
+  subscriptions: (id: string, year?: string) =>
+    api.get(`/campus/canteen/${id}/subscriptions`, { params: year ? { year } : undefined }),
   subscribeCanteen: (data: object) => api.post('/campus/canteen/subscribe', data),
+  cancelSubscription: (id: string) => api.patch(`/campus/canteen/subscriptions/${id}/cancel`),
+  family: () => api.get('/campus/family'),
 };
 
 // ── Comptabilité OHADA ─────────────────────────────────────────────────────
