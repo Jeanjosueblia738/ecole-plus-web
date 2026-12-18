@@ -186,9 +186,13 @@ export default function LogistiquePage() {
           purchaseValueXof: parseInt(unit, 10) || 0,
         });
       } else if (tab === 'maintenance') {
+        if (extra.trim().length < 5) {
+          setError('Décrivez la panne.');
+          return;
+        }
         await logisticsApi.createTicket({
           title: name.trim(),
-          note: extra.trim() || undefined,
+          note: extra.trim(),
           assetId: assetId || undefined,
         });
       } else if (tab === 'flotte') {
@@ -398,7 +402,7 @@ export default function LogistiquePage() {
                   <option key={asset.id} value={asset.id}>{asset.name}</option>
                 ))}
               </select>
-              <input value={extra} onChange={(e) => setExtra(e.target.value)} placeholder="Note" className="w-48 border rounded-lg px-3 py-2 text-sm" />
+              <input value={extra} onChange={(e) => setExtra(e.target.value)} placeholder="Description de la panne" className="w-64 border rounded-lg px-3 py-2 text-sm" />
               <button className="px-4 py-2 rounded-lg bg-brand text-white text-sm">Ouvrir un ticket</button>
             </form>
           )}
@@ -641,15 +645,42 @@ export default function LogistiquePage() {
                       >Modifier</button>
                     )}
                     {tab === 'patrimoine' && canOpenTicket(role) && (
-                      <button
-                        type="button"
-                        className="px-3 py-1 rounded-lg border"
-                        onClick={() => act(() => logisticsApi.createTicket({
-                          title: `Panne : ${row.name}`,
-                          assetId: row.id,
-                          note: 'Signalée depuis le patrimoine',
-                        }))}
-                      >Signaler une panne</button>
+                      editId === `fault-${row.id}` ? (
+                        <form
+                          className="flex flex-wrap gap-2"
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            const text = (edit.note || '').trim();
+                            if (text.length < 5) {
+                              setError('Décrivez la panne.');
+                              return;
+                            }
+                            act(async () => {
+                              await logisticsApi.createTicket({
+                                title: `Panne : ${row.name}`,
+                                assetId: row.id,
+                                note: text,
+                              });
+                              setEditId('');
+                            });
+                          }}
+                        >
+                          <input
+                            value={edit.note || ''}
+                            onChange={(e) => setEdit({ ...edit, note: e.target.value })}
+                            placeholder="Description de la panne"
+                            className="border rounded-lg px-2 py-1 text-sm min-w-56"
+                          />
+                          <button className="px-3 py-1 rounded-lg bg-brand text-white">Envoyer</button>
+                          <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => setEditId('')}>Annuler</button>
+                        </form>
+                      ) : (
+                        <button
+                          type="button"
+                          className="px-3 py-1 rounded-lg border"
+                          onClick={() => { setEditId(`fault-${row.id}`); setEdit({ note: '' }); setError(''); }}
+                        >Signaler une panne</button>
+                      )
                     )}
                     {tab === 'patrimoine' && canWriteAsset(role) && (
                       <button
@@ -700,12 +731,12 @@ export default function LogistiquePage() {
                             });
                           }}
                         >
-                          <input value={edit.note || ''} onChange={(e) => setEdit({ ...edit, note: e.target.value })} placeholder="Note" className="border rounded-lg px-2 py-1 text-sm" />
+                          <input value={edit.note || ''} onChange={(e) => setEdit({ ...edit, note: e.target.value })} placeholder="Résolution (optionnel)" className="border rounded-lg px-2 py-1 text-sm" />
                           <input value={edit.costXof || ''} onChange={(e) => setEdit({ ...edit, costXof: e.target.value })} placeholder="Coût" inputMode="numeric" className="border rounded-lg px-2 py-1 text-sm w-24" />
                           <button className="px-3 py-1 rounded-lg bg-brand text-white">Clôturer</button>
                         </form>
                       ) : (
-                        <button type="button" className="px-3 py-1 rounded-lg bg-brand text-white" onClick={() => { setEditId(`close-${row.id}`); setEdit({ note: row.note || '', costXof: '' }); }}>Clôturer</button>
+                        <button type="button" className="px-3 py-1 rounded-lg bg-brand text-white" onClick={() => { setEditId(`close-${row.id}`); setEdit({ note: '', costXof: '' }); }}>Clôturer</button>
                       )
                     )}
                     {tab === 'flotte' && canWriteFleet(role) && recentFleet(row) && (
