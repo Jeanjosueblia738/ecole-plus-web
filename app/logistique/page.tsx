@@ -476,7 +476,9 @@ export default function LogistiquePage() {
                       {row.serial ? `série ${row.serial} · ` : ''}
                       {row.holderName ? `détenteur ${row.holderName} · ` : ''}
                       {row.location ? `lieu ${row.location} · ` : ''}
-                      {row.purchaseValueXof ? `${Number(row.purchaseValueXof).toLocaleString('fr-FR')} F · ` : ''}
+                      {row.purchaseValueXof ? `valeur ${Number(row.purchaseValueXof).toLocaleString('fr-FR')} F · ` : ''}
+                      {Number(row.maintenanceCostXof) > 0 ? `maintenance ${Number(row.maintenanceCostXof).toLocaleString('fr-FR')} F · ` : ''}
+                      {row.costXof != null && (row.status === 'CLOSED' || Number(row.costXof) > 0) ? `coût ${Number(row.costXof).toLocaleString('fr-FR')} F · ` : ''}
                       {row.totalXof != null ? `${Number(row.totalXof).toLocaleString('fr-FR')} F · ` : ''}
                       {row.amountXof != null ? `${Number(row.amountXof).toLocaleString('fr-FR')} F · ` : ''}
                       {row.odometer != null ? `${row.odometer} km · ` : ''}
