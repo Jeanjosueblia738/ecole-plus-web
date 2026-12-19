@@ -13,7 +13,7 @@ import Header from '@/components/Header';
 import KpiCard from '@/components/KpiCard';
 import { studentsApi, attendanceApi, financeApi, teachersApi } from '@/lib/api';
 import { authStorage } from '@/lib/auth';
-import { can, hasRole } from '@/lib/rbac';
+import { can, canAccessPath, hasRole } from '@/lib/rbac';
 import { currentSchoolYear } from '@/lib/school-year';
 
 interface Stats {
@@ -41,6 +41,7 @@ function getRoleGroup(role: string) {
   if (FINANCE_ROLES.includes(role)) return 'finance';
   if (ADMIN_ROLES.includes(role)) return 'secretariat';
   if (role === 'TEACHER') return 'teacher';
+  if (role === 'RH') return 'rh';
   return 'unknown';
 }
 
@@ -79,13 +80,16 @@ function SectionTitle({ icon, title }: { icon: React.ReactNode; title: string })
 
 function QuickActions({ actions }: { actions: { label: string; href: string; variant: 'primary' | 'secondary'; icon?: any }[] }) {
   const router = useRouter();
+  const role = authStorage.getUser()?.role;
+  const visible = actions.filter((action) => canAccessPath(role, action.href));
+  if (visible.length === 0) return null;
   return (
     <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
       <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
         <Shield className="w-4 h-4 text-brand" /> Actions rapides
       </h3>
       <div className="flex gap-3 flex-wrap">
-        {actions.map(a => {
+        {visible.map(a => {
           const Icon = a.icon;
           return (
             <button key={a.label} onClick={() => router.push(a.href)}
@@ -183,6 +187,11 @@ export default function DashboardPage() {
       const canViewFinance = hasRole(role, can.viewFinance);
       const isTeacher = group === 'teacher';
       const fetches: Promise<any>[] = [];
+
+      if (group === 'rh') {
+        setStats({});
+        return;
+      }
 
       if (isTeacher) {
         fetches.push(teachersApi.getMyStats(currentSchoolYear()));
@@ -478,7 +487,29 @@ export default function DashboardPage() {
                 { label: 'Saisir des notes', href: '/notes', variant: 'primary', icon: FileText },
                 { label: 'Cahier de texte', href: '/cahier', variant: 'secondary', icon: Pencil },
                 { label: 'Évaluations', href: '/examens', variant: 'secondary', icon: BookOpen },
+                { label: 'Conseil de classe', href: '/conseil', variant: 'secondary', icon: GraduationCap },
                 { label: 'Emploi du temps', href: '/emploi-du-temps', variant: 'secondary', icon: CalendarDays },
+                { label: 'Messagerie', href: '/messagerie', variant: 'secondary', icon: MessageSquare },
+              ]} />
+            </>
+          )}
+
+          {group === 'rh' && (
+            <>
+              <RoleHero
+                tone="slate"
+                eyebrow="Ressources humaines"
+                title="Personnel et heures"
+                subtitle="Absences, présence du personnel et suivi des heures"
+                loading={false}
+                metrics={[]}
+              />
+              <QuickActions actions={[
+                { label: 'Autorisations d\'absence', href: '/autorisations-absence', variant: 'primary', icon: FileText },
+                { label: 'Présence personnel', href: '/personnel/presence', variant: 'secondary', icon: UserCheck },
+                { label: 'Alertes jour J', href: '/finance/paie/alertes', variant: 'secondary', icon: AlertCircle },
+                { label: 'Suivi des heures', href: '/finance/paie/suivi', variant: 'secondary', icon: Clock },
+                { label: 'Logistique', href: '/logistique', variant: 'secondary', icon: List },
                 { label: 'Messagerie', href: '/messagerie', variant: 'secondary', icon: MessageSquare },
               ]} />
             </>

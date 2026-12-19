@@ -63,7 +63,7 @@ export const NAV_ACCESS: Record<string, Role[]> = {
   '/risques': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SURVEILLANT', 'EDUCATOR'],
   '/cahier': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER'],
   '/devoirs': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER', 'SECRETARY'],
-  '/conseil': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR'],
+  '/conseil': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER'],
   '/examens': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER', 'SECRETARY', 'SURVEILLANT'],
   '/inscriptions': ['ADMIN', 'FOUNDER', 'DIRECTOR', 'SECRETARY', 'CENSOR'],
   '/messagerie': ALL_STAFF,
@@ -101,7 +101,7 @@ export const can = {
   viewCahier: ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'TEACHER', 'SECRETARY'] as Role[],
   writeCahier: ['TEACHER'] as Role[],
   validateCahier: ['CENSOR', 'TEACHER', 'DIRECTOR'] as Role[],
-  viewTimetable: ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SURVEILLANT', 'SECRETARY', 'TEACHER', 'EDUCATOR'] as Role[],
+  viewTimetable: ['ADMIN', 'FOUNDER', 'DIRECTOR', 'CENSOR', 'SURVEILLANT', 'SECRETARY', 'TEACHER', 'EDUCATOR', 'RH'] as Role[],
   writeTimetable: ['CENSOR'] as Role[],
   viewFinance: ['ADMIN', 'FOUNDER', 'DIRECTOR', 'ACCOUNTANT', 'CASHIER'] as Role[],
   /** Encaisser / reçus — caissier + comptable (pas la direction) */

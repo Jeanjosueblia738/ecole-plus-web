@@ -7,7 +7,7 @@ import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
 import api from '@/lib/api';
 import { authStorage } from '@/lib/auth';
-import { can, hasRole } from '@/lib/rbac';
+import { can, canAccessPath, hasRole } from '@/lib/rbac';
 import { currentSchoolYear } from '@/lib/school-year';
 
 const DAYS = ['LUNDI', 'MARDI', 'MERCREDI', 'JEUDI', 'VENDREDI', 'SAMEDI'];
@@ -73,7 +73,7 @@ export default function EmploiDuTempsPage() {
 
   useEffect(() => {
     if (!authStorage.isLoggedIn()) { router.push('/login'); return; }
-    if (!hasRole(authStorage.getUser()?.role, can.viewTimetable)) {
+    if (!canAccessPath(authStorage.getUser()?.role, '/emploi-du-temps')) {
       router.push('/dashboard');
       return;
     }

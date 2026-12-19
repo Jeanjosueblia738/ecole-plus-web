@@ -9,7 +9,7 @@ import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
 import { subjectsApi } from '@/lib/api';
 import { authStorage } from '@/lib/auth';
-import { can, hasRole } from '@/lib/rbac';
+import { can, canAccessPath, hasRole } from '@/lib/rbac';
 
 type SubjectRow = {
   id: string;
@@ -40,7 +40,7 @@ export default function MatieresPage() {
       router.push('/login');
       return;
     }
-    if (!hasRole(authStorage.getUser()?.role, can.viewSubjects)) {
+    if (!canAccessPath(authStorage.getUser()?.role, '/matieres')) {
       router.push('/dashboard');
       return;
     }

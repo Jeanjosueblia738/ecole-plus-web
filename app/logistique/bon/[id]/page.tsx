@@ -6,6 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { Loader2, Printer } from 'lucide-react';
 import { logisticsApi } from '@/lib/api';
 import { authStorage } from '@/lib/auth';
+import { canAccessPath } from '@/lib/rbac';
 
 const STATUS: Record<string, string> = {
   DRAFT: 'Brouillon',
@@ -25,6 +26,10 @@ export default function PurchasePrintPage() {
   useEffect(() => {
     if (!authStorage.isLoggedIn()) {
       router.push('/login');
+      return;
+    }
+    if (!canAccessPath(authStorage.getUser()?.role, '/logistique')) {
+      router.push('/dashboard');
       return;
     }
     logisticsApi.purchases()

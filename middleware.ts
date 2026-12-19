@@ -41,6 +41,7 @@ const AUTH_PREFIXES = [
   '/sms',
   '/mes-heures',
   '/autorisations-absence',
+  '/logistique',
 ];
 
 export function middleware(request: NextRequest) {

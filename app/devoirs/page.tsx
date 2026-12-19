@@ -8,7 +8,7 @@ import Header from '@/components/Header';
 import { cahierApi } from '@/lib/api';
 import { loadClassesForUser } from '@/lib/load-classes-for-user';
 import { authStorage } from '@/lib/auth';
-import { can, hasRole } from '@/lib/rbac';
+import { canAccessPath } from '@/lib/rbac';
 
 interface HomeworkItem {
   id: string;
@@ -33,7 +33,7 @@ export default function DevoirsPage() {
 
   useEffect(() => {
     if (!authStorage.isLoggedIn()) { router.push('/login'); return; }
-    if (!hasRole(authStorage.getUser()?.role, can.viewCahier)) {
+    if (!canAccessPath(authStorage.getUser()?.role, '/devoirs')) {
       router.push('/dashboard');
       return;
     }

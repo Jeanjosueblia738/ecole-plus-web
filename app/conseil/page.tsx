@@ -135,6 +135,11 @@ export default function ConseilPage() {
       <div className="flex-1 flex flex-col">
         <Header title="Conseil de classe" subtitle={`${year} — Décisions trimestrielles`} />
         <main className="flex-1 p-6">
+          {!canWrite && (
+            <p className="text-sm text-gray-500 mb-4">
+              Consultation seule. Les mentions, décisions et appréciations sont enregistrées par la direction ou le censeur.
+            </p>
+          )}
           {loadError && (
             <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-4 text-sm text-red-700 flex items-center gap-2">
               <AlertCircle className="w-4 h-4" /> {loadError}

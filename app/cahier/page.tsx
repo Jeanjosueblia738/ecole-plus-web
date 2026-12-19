@@ -12,7 +12,7 @@ import Header from '@/components/Header';
 import { cahierApi } from '@/lib/api';
 import { loadClassesForUser } from '@/lib/load-classes-for-user';
 import { authStorage } from '@/lib/auth';
-import { can, hasRole } from '@/lib/rbac';
+import { can, canAccessPath, hasRole } from '@/lib/rbac';
 
 interface Entry {
   id: string;
@@ -74,7 +74,7 @@ export default function CahierPage() {
 
   useEffect(() => {
     if (!authStorage.isLoggedIn()) { router.push('/login'); return; }
-    if (!hasRole(authStorage.getUser()?.role, can.viewCahier)) {
+    if (!canAccessPath(authStorage.getUser()?.role, '/cahier')) {
       router.push('/dashboard');
       return;
     }

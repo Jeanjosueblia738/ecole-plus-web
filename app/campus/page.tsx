@@ -15,12 +15,16 @@ type Tab = 'library' | 'transport' | 'canteen';
 /** Aligné sur campus.controller create* (OWNER + DIRECTOR + SECRETARY ; cantine + ACCOUNTANT) */
 const CAMPUS_WRITE: Role[] = ['ADMIN', 'FOUNDER', 'DIRECTOR', 'SECRETARY'];
 const CAMPUS_CANTEEN_WRITE: Role[] = [...CAMPUS_WRITE, 'ACCOUNTANT'];
+/** Prêt, retour, inscription transport : vie scolaire, pas le comptable */
+const CAMPUS_OPERATE: Role[] = [...CAMPUS_WRITE, 'CENSOR', 'SURVEILLANT', 'EDUCATOR'];
 
 export default function CampusPage() {
   const router = useRouter();
   const role = authStorage.getUser()?.role;
   const canWrite = hasRole(role, CAMPUS_WRITE);
   const canWriteCanteen = hasRole(role, CAMPUS_CANTEEN_WRITE);
+  const canOperate = hasRole(role, CAMPUS_OPERATE);
+  const canOperateCanteen = canOperate || hasRole(role, ['ACCOUNTANT']);
   const [tab, setTab] = useState<Tab>('library');
   const [overview, setOverview] = useState<any>(null);
   const [books, setBooks] = useState<any[]>([]);
@@ -271,7 +275,9 @@ export default function CampusPage() {
                       <span className="text-gray-500">Dispo {b.available}/{b.quantity}{b.location ? ` · ${b.location}` : ''}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
+                      {canOperate && (
                       <button type="button" className="px-3 py-1 rounded-lg border" onClick={async () => { setOpenId(openId === `loan-${b.id}` ? '' : `loan-${b.id}`); setStudentId(''); await ensureStudents(); }}>Prêter</button>
+                      )}
                       {canWrite && (
                         <>
                           <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => { setOpenId(`edit-${b.id}`); setEdit({ title: b.title, author: b.author || '', quantity: b.quantity, location: b.location || '' }); }}>Modifier</button>
@@ -279,7 +285,7 @@ export default function CampusPage() {
                         </>
                       )}
                     </div>
-                    {openId === `loan-${b.id}` && (
+                    {canOperate && openId === `loan-${b.id}` && (
                       <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (!studentId) return; run(async () => { await campusApi.loan({ itemId: b.id, studentId, dueAt: dueAt || undefined }); setOpenId(''); await load(); }); }}>
                         <select value={studentId} onChange={(e) => setStudentId(e.target.value)} className="border rounded-lg px-2 py-1">
                           <option value="">Élève</option>
@@ -317,7 +323,9 @@ export default function CampusPage() {
                           {loan.item?.title} · {studentName(loan)}
                           {late ? <span className="text-red-700"> · en retard</span> : loan.dueAt ? ` · retour le ${new Date(loan.dueAt).toLocaleDateString('fr-FR')}` : ''}
                         </span>
+                        {canOperate && (
                         <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => run(() => campusApi.returnLoan(loan.id).then(load))}>Retour</button>
+                        )}
                       </div>
                     );
                   })}
@@ -349,7 +357,9 @@ export default function CampusPage() {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
+                      {canOperate && (
                       <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => showMembers('route', r.id)}>Inscrire un élève</button>
+                      )}
                       {canWrite && (
                         <>
                           <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => { setOpenId(`edit-route-${r.id}`); setEdit({ name: r.name, vehicle: r.vehicle || '', driver: r.driver || '', capacity: r.capacity, feeXof: r.feeXof }); }}>Modifier</button>
@@ -357,7 +367,7 @@ export default function CampusPage() {
                         </>
                       )}
                     </div>
-                    {openId === `route-${r.id}` && (
+                    {canOperate && openId === `route-${r.id}` && (
                       <div className="space-y-2">
                         {members.map((m) => (
                           <div key={m.id} className="flex justify-between">
@@ -429,7 +439,9 @@ export default function CampusPage() {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
+                      {canOperateCanteen && (
                       <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => showMembers('plan', p.id)}>Abonner un élève</button>
+                      )}
                       {canWriteCanteen && (
                         <>
                           <button type="button" className="px-3 py-1 rounded-lg border" onClick={() => { setOpenId(`edit-plan-${p.id}`); setEdit({ name: p.name, feeXof: p.feeXof, mealsPerWeek: p.mealsPerWeek }); }}>Modifier</button>
@@ -437,7 +449,7 @@ export default function CampusPage() {
                         </>
                       )}
                     </div>
-                    {openId === `plan-${p.id}` && (
+                    {canOperateCanteen && openId === `plan-${p.id}` && (
                       <div className="space-y-2">
                         {members.map((m) => (
                           <div key={m.id} className="flex justify-between">

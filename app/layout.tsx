@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import TenantBrandingBoot from '@/components/TenantBrandingBoot';
+import RoleAccessGuard from '@/components/RoleAccessGuard';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <body className={inter.className}>
         <TenantBrandingBoot />
-        {children}
+        <RoleAccessGuard>{children}</RoleAccessGuard>
       </body>
     </html>
   );
