@@ -12,6 +12,8 @@ import { can, hasRole } from '@/lib/rbac';
 
 /** Comptes staff uniquement — Parent/Élève via inscriptions / accès codes. */
 const ROLES = [
+  { value: 'ADMIN', label: 'Administrateur' },
+  { value: 'FOUNDER', label: 'Fondateur' },
   { value: 'DIRECTOR', label: 'Directeur / Proviseur' },
   { value: 'CENSOR', label: 'Censeur / Directeur des études' },
   { value: 'SURVEILLANT', label: 'Surveillant Général' },
@@ -121,6 +123,9 @@ export default function NouvelUtilisateurPage() {
                     className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
                     {ROLES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                   </select>
+                  <p className="text-xs text-gray-400 mt-1">
+                    Plusieurs administrateurs et fondateurs peuvent être créés. Ils ont les mêmes droits que le compte principal.
+                  </p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
