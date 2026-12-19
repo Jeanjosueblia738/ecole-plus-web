@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Save, Loader2 } from 'lucide-react';
+import PasswordInput from '@/components/PasswordInput';
 import PhotoUpload from '@/components/PhotoUpload';
 import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
@@ -131,7 +132,7 @@ export default function NouvelUtilisateurPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Mot de passe provisoire *
                   </label>
-                  <input type="password" required minLength={8} value={form.password}
+                  <PasswordInput required minLength={8} value={form.password}
                     onChange={e => set('password', e.target.value)}
                     placeholder="Min. 8 caractères"
                     className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />

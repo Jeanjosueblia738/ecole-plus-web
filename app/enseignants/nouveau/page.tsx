@@ -10,6 +10,7 @@ import PhotoUpload from '@/components/PhotoUpload';
 import { authStorage } from '@/lib/auth';
 import { can, hasRole } from '@/lib/rbac';
 import { SCHOOL_SUBJECTS, normalizeSubjects } from '@/lib/subjects';
+import PasswordInput from '@/components/PasswordInput';
 
 export default function NouvelEnseignantPage() {
   const router = useRouter();
@@ -201,14 +202,24 @@ export default function NouvelEnseignantPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       {label}
                     </label>
-                    <input
-                      type={type || 'text'}
-                      required={required}
-                      placeholder={placeholder}
-                      value={(form as any)[key]}
-                      onChange={(e) => set(key, e.target.value)}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                    {key === 'password' ? (
+                      <PasswordInput
+                        required={required}
+                        placeholder={placeholder}
+                        value={(form as any)[key]}
+                        onChange={(e) => set(key, e.target.value)}
+                        className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    ) : (
+                      <input
+                        type={type || 'text'}
+                        required={required}
+                        placeholder={placeholder}
+                        value={(form as any)[key]}
+                        onChange={(e) => set(key, e.target.value)}
+                        className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    )}
                   </div>
                 ))}
               </div>

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, GraduationCap, Loader2, Building2 } from 'lucide-react';
 import api from '@/lib/api';
 import { saAuth } from '@/lib/sa-auth';
+import PasswordInput from '@/components/PasswordInput';
 
 const PLANS = [
   { value: 'TRIAL', label: 'Essai (30j)' },
@@ -163,9 +164,10 @@ export default function CreateTenantPage() {
                 </label>
                 <label className="block text-sm">
                   <span className="text-gray-600">Mot de passe *</span>
-                  <input required type="password" minLength={8} value={form.adminPassword}
+                  <PasswordInput required minLength={8} value={form.adminPassword}
                     onChange={(e) => set('adminPassword', e.target.value)}
-                    className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-xl text-sm" />
+                    wrapperClassName="mt-1"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm" />
                 </label>
               </div>
             </div>

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import api from '@/lib/api';
 import { saAuth } from '@/lib/sa-auth';
+import PasswordInput from '@/components/PasswordInput';
 
 type Merchant = {
   provider: string;
@@ -241,11 +242,11 @@ export default function SuperAdminMerchantsPage() {
                       <label className="text-xs text-gray-500">
                         API Key {m.hasApiKey ? `(${m.apiKeyMasked})` : ''}
                       </label>
-                      <input
-                        type="password"
+                      <PasswordInput
                         value={d.apiKey || ''}
                         onChange={(e) => setDraft(m.provider, 'apiKey', e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm"
+                        wrapperClassName="mt-1"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm"
                         placeholder={m.hasApiKey ? 'Laisser vide pour conserver' : ''}
                       />
                     </div>
@@ -253,21 +254,21 @@ export default function SuperAdminMerchantsPage() {
                       <label className="text-xs text-gray-500">
                         API Secret {m.hasApiSecret ? `(${m.apiSecretMasked})` : ''}
                       </label>
-                      <input
-                        type="password"
+                      <PasswordInput
                         value={d.apiSecret || ''}
                         onChange={(e) => setDraft(m.provider, 'apiSecret', e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm"
+                        wrapperClassName="mt-1"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm"
                         placeholder={m.hasApiSecret ? 'Laisser vide pour conserver' : ''}
                       />
                     </div>
                     <div>
                       <label className="text-xs text-gray-500">Webhook secret</label>
-                      <input
-                        type="password"
+                      <PasswordInput
                         value={d.webhookSecret || ''}
                         onChange={(e) => setDraft(m.provider, 'webhookSecret', e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm"
+                        wrapperClassName="mt-1"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm"
                       />
                     </div>
                   </div>

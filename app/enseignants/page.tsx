@@ -9,6 +9,7 @@ import { teachersApi, classesApi, financeApi } from '@/lib/api';
 import { authStorage } from '@/lib/auth';
 import { can, hasRole } from '@/lib/rbac';
 import { currentSchoolYear } from '@/lib/school-year';
+import PasswordInput from '@/components/PasswordInput';
 
 interface SchoolClass {
   id: string;
@@ -40,6 +41,8 @@ export default function EnseignantsPage() {
   const [modalSuccess, setModalSuccess] = useState('');
   const [toggling, setToggling] = useState<string | null>(null);
   const [resetting, setResetting] = useState<string | null>(null);
+  const [resetTeacherId, setResetTeacherId] = useState<string | null>(null);
+  const [resetPassword, setResetPassword] = useState('');
   const [payTeacher, setPayTeacher] = useState<any | null>(null);
   const [payForm, setPayForm] = useState({
     payMode: 'HOURLY' as 'HOURLY' | 'FIXED',
@@ -113,16 +116,18 @@ export default function EnseignantsPage() {
     }
   };
 
-  const handleResetPassword = async (teacherId: string) => {
-    const newPassword = prompt('Nouveau mot de passe (min 8 caractères) :');
-    if (!newPassword || newPassword.length < 8) {
+  const handleResetPassword = async () => {
+    if (!resetTeacherId) return;
+    if (!resetPassword || resetPassword.length < 8) {
       alert('Le mot de passe doit contenir au moins 8 caractères');
       return;
     }
-    setResetting(teacherId);
+    setResetting(resetTeacherId);
     try {
-      await teachersApi.resetPassword(teacherId, newPassword);
+      await teachersApi.resetPassword(resetTeacherId, resetPassword);
       alert('Mot de passe réinitialisé avec succès !');
+      setResetTeacherId(null);
+      setResetPassword('');
     } catch (err: any) {
       const data = err?.response?.data;
       const msg =
@@ -366,7 +371,7 @@ export default function EnseignantsPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleResetPassword(t.id)}
+                          onClick={() => { setResetTeacherId(t.id); setResetPassword(''); }}
                           disabled={resetting === t.id}
                           title="Réinitialiser le mot de passe"
                           className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors disabled:opacity-40"
@@ -607,6 +612,29 @@ export default function EnseignantsPage() {
                 className="flex-1 bg-emerald-600 text-white rounded-xl py-2.5 text-sm font-medium disabled:opacity-50"
               >
                 {paySaving ? '…' : 'Enregistrer'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {resetTeacherId && (
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-sm p-6 space-y-4">
+            <h3 className="font-semibold text-gray-800">Nouveau mot de passe</h3>
+            <PasswordInput
+              value={resetPassword}
+              onChange={(e) => setResetPassword(e.target.value)}
+              placeholder="Min. 8 caractères"
+              className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm"
+            />
+            <div className="flex gap-3">
+              <button type="button" onClick={() => { setResetTeacherId(null); setResetPassword(''); }}
+                className="flex-1 border border-gray-200 text-gray-600 py-2.5 rounded-xl text-sm">
+                Annuler
+              </button>
+              <button type="button" onClick={handleResetPassword} disabled={resetting === resetTeacherId}
+                className="flex-1 bg-brand text-white py-2.5 rounded-xl text-sm disabled:opacity-50">
+                Enregistrer
               </button>
             </div>
           </div>

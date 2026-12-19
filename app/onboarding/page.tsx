@@ -13,6 +13,7 @@ import {
   Star,
 } from 'lucide-react';
 import api from '@/lib/api';
+import PasswordInput from '@/components/PasswordInput';
 import { authStorage } from '@/lib/auth';
 import {
   PUBLIC_PLANS,
@@ -358,9 +359,8 @@ function OnboardingForm() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe *</label>
-                <input
+                <PasswordInput
                   required
-                  type="password"
                   minLength={8}
                   value={form.adminPassword}
                   onChange={(e) => set('adminPassword', e.target.value)}
@@ -369,9 +369,8 @@ function OnboardingForm() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Confirmer *</label>
-                <input
+                <PasswordInput
                   required
-                  type="password"
                   minLength={8}
                   value={form.adminPasswordConfirm}
                   onChange={(e) => set('adminPasswordConfirm', e.target.value)}

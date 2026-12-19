@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { GraduationCap, Loader2, Lock, Mail } from 'lucide-react';
 import api from '@/lib/api';
 import { saAuth } from '@/lib/sa-auth';
+import PasswordInput from '@/components/PasswordInput';
 
 function safeSaNextPath(raw: string | null): string {
   if (!raw || !raw.startsWith('/super-admin') || raw.startsWith('//')) return '/super-admin';
@@ -82,10 +83,10 @@ export default function SuperAdminLoginPage() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
             <div className="relative">
               <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)}
+              <PasswordInput value={password} onChange={e => setPassword(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleLogin()}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+                className="w-full pl-10 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
             </div>
           </div>
           <button onClick={handleLogin} disabled={loading}
