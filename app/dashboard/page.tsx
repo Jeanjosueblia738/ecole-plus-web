@@ -170,7 +170,7 @@ export default function DashboardPage() {
     }
     // Pas d’espace élève web dédié — éviter le tableau de bord staff
     if (r === 'STUDENT') {
-      router.replace('/login');
+      authStorage.clear().finally(() => router.replace('/login'));
       return;
     }
     loadStats();

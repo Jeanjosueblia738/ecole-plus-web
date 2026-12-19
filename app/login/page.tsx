@@ -29,8 +29,12 @@ export default function LoginPage() {
         form.email,
         form.password
       );
-      await authStorage.save(data.access_token, data.user, data.tenant);
       const role = String(data.user?.role || '').toUpperCase();
+      if (role === 'STUDENT') {
+        setError('L’élève se connecte uniquement sur l’application mobile.');
+        return;
+      }
+      await authStorage.save(data.access_token, data.user, data.tenant);
       if (data.subscriptionRequired) {
         // Parents n’ont pas accès à /abonnement — espace parent uniquement
         if (role === 'PARENT') {
