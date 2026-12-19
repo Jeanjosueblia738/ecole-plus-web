@@ -68,7 +68,6 @@ export default function StaffPresencePage() {
         'ACCOUNTANT',
         'CENSOR',
         'SURVEILLANT',
-        'EDUCATOR',
         'RH',
       ])
     ) {
